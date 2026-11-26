@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2119">
+  <meta name="description" content="TDA Study ile derslerini, sınavlarını ve tekrarlarını tek bir sade çalışma alanında düzenle.">
+  <title>TDA Study — Bugün ne çalışmalı?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%23c4f17c'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='27' fill='%230b2119'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Ana gezinti">
+      <a class="brand" href="#dashboard" aria-label="TDA Study ana sayfa">
+        <span class="brand-mark">T</span>
+        <span class="brand-copy"><strong>TDA <em>Study</em></strong><small>Öğrenme alanın</small></span>
+      </a>
+      <div class="side-label">ÇALIŞMA ALANI</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#dashboard"><span class="nav-icon">◫</span> Genel bakış</a>
+        <a class="nav-link" href="#reviews"><span class="nav-icon">↻</span> Tekrarlar <span class="nav-count" id="navReviewCount">0</span></a>
+        <a class="nav-link" href="#courses"><span class="nav-icon">▤</span> Derslerim</a>
+        <a class="nav-link" href="#exams"><span class="nav-icon">◷</span> Sınavlar</a>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <section class="sidebar-tip" aria-label="Çalışma önerisi">
+        <div class="tip-spark">✳</div>
+        <strong>Az ama düzenli.</strong>
+        <p>Bugünün küçük adımı, yarının daha sağlam bilgisidir.</p>
+      </section>
+      <div class="sidebar-bottom">
+        <span class="local-indicator"><i></i> Bu cihazda saklanır</span>
+        <span class="sidebar-version">TDA Study · 1.0</span>
+      </div>
+    </aside>
+
+    <div class="main-area" id="dashboard">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">T</span><strong>TDA <em>Study</em></strong></div>
+        <div class="topbar-spacer"></div>
+        <div class="today-chip"><span class="calendar-mini">▦</span><span id="headerDate">Bugün</span></div>
+        <button class="button button-primary top-add" type="button" id="addTopicBtn"><span aria-hidden="true">＋</span> Konu ekle</button>
+      </header>
+
+      <main class="page-content">
+        <section class="welcome-row" aria-labelledby="welcomeTitle">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> KENDİ RİTMİNDE ÖĞREN</div>
+            <h1 id="welcomeTitle">Bugün ne çalışmalı?</h1>
+            <p class="welcome-copy">Küçük bir tekrar, büyük bir fark yaratır. Bugün için planın hazır.</p>
+          </div>
+          <div class="welcome-date" id="fullDate"></div>
+        </section>
+
+        <section class="hero-panel" aria-label="Günün çalışma önerisi">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-content">
+            <span class="hero-kicker"><span>✦</span> BUGÜNÜN ODAĞI</span>
+            <h2 id="suggestionTitle">Önce küçük bir adım atalım.</h2>
+            <p id="suggestionText">Çalışma önerin derslerine ve tekrar zamanına göre burada görünecek.</p>
+            <div class="hero-actions">
+              <a class="button button-lime" href="#reviews" id="suggestionAction">Tekrarlara göz at <span aria-hidden="true">→</span></a>
+              <span class="hero-duration" id="suggestionDuration">Yaklaşık 25 dk</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-ring ring-back"></div><div class="art-ring ring-front"></div>
+            <div class="art-book"><span></span><span></span><span></span><b>STUDY<br>MODE</b></div>
+            <div class="art-star star-a">✳</div><div class="art-star star-b">✦</div>
+            <div class="art-note">FOCUS<br><strong>ON</strong></div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Çalışma özeti">
+          <article class="stat-card">
+            <div class="stat-icon icon-review">↻</div>
+            <div class="stat-info"><span>Bugünkü tekrar</span><strong id="statReviews">0</strong></div>
+            <span class="stat-note" id="statReviewNote">konu sırada</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon icon-exam">◷</div>
+            <div class="stat-info"><span>En yakın sınav</span><strong id="statExam">—</strong></div>
+            <span class="stat-note" id="statExamNote">henüz eklenmedi</span>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon icon-streak">✦</div>
+            <div class="stat-info"><span>Çalışma serisi</span><strong id="statStreak">0 gün</strong></div>
+            <span class="stat-note">istikrarın önemli</span>
+          </article>
+          <article class="stat-card stat-progress-card">
+            <div class="stat-icon icon-progress">↗</div>
+            <div class="stat-info"><span>Konu ilerlemesi</span><strong id="statProgress">0%</strong></div>
+            <div class="mini-progress"><span id="overallProgressBar"></span></div>
+          </article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel reviews-panel" id="reviews" aria-labelledby="reviewsTitle">
+            <div class="panel-heading">
+              <div><div class="panel-kicker">AKTİF HATIRLAMA</div><h2 id="reviewsTitle">Tekrar zamanı</h2></div>
+              <label class="filter-wrap"><span class="sr-only">Tekrarları derse göre filtrele</span><select id="reviewFilter"><option value="all">Tüm dersler</option></select></label>
+            </div>
+            <p class="panel-subtitle">Unutmadan önce kısa bir tur daha at.</p>
+            <div class="review-list" id="reviewList" aria-live="polite"></div>
+            <div class="panel-foot"><span class="review-legend"><i></i> Aralıklı tekrar</span><span id="reviewFootnote">Yanıtına göre sonraki tekrar planlanır.</span></div>
+          </section>
+
+          <section class="panel focus-panel" aria-labelledby="focusTitle">
+            <div class="panel-heading compact-heading"><div><div class="panel-kicker">ODAK SÜRESİ</div><h2 id="focusTitle">Kısa bir odak turu</h2></div><span class="focus-status" id="focusStatus">HAZIR</span></div>
+            <p class="panel-subtitle">Telefonu kenara bırak, tek konuya odaklan.</p>
+            <div class="timer-wrap">
+              <svg class="timer-ring" viewBox="0 0 180 180" role="img" aria-label="Odak sayacı">
+                <circle class="timer-track" cx="90" cy="90" r="78"></circle>
+                <circle class="timer-progress" id="timerProgress" cx="90" cy="90" r="78"></circle>
+              </svg>
+              <div class="timer-readout"><strong id="timerDisplay">25:00</strong><span>DAKİKA</span></div>
+            </div>
+            <div class="timer-actions"><button class="button button-primary" id="timerStart" type="button">Başlat</button><button class="button button-quiet" id="timerReset" type="button">Sıfırla</button></div>
+            <div class="focus-caption"><span class="focus-caption-dot"></span><span id="focusCaption">Bir tur, bir konu. Başlamak yeterli.</span></div>
+          </section>
+        </div>
+
+        <div class="lower-grid">
+          <section class="panel courses-panel" id="courses" aria-labelledby="coursesTitle">
+            <div class="panel-heading">
+              <div><div class="panel-kicker">KONU TAKİBİ</div><h2 id="coursesTitle">Derslerim</h2></div>
+              <button class="text-button" id="addTopicInline" type="button">＋ Konu ekle</button>
+            </div>
+            <p class="panel-subtitle">Konularını ve bir sonraki tekrar tarihini yönet.</p>
+            <div id="courseList" class="course-list"></div>
+          </section>
+          <section class="panel exams-panel" id="exams" aria-labelledby="examsTitle">
+            <div class="panel-heading">
+              <div><div class="panel-kicker">TAKVİMİNDEKİLER</div><h2 id="examsTitle">Yaklaşan sınavlar</h2></div>
+              <button class="icon-add" id="addExamBtn" type="button" aria-label="Sınav ekle" title="Sınav ekle">＋</button>
+            </div>
+            <p class="panel-subtitle">Tarihi bil, çalışmanı zamana yay.</p>
+            <div id="examList" class="exam-list"></div>
+            <button class="exam-add-link" id="addExamInline" type="button">＋ Sınav tarihi ekle</button>
+          </section>
+        </div>
+
+        <section class="privacy-note">
+          <span class="privacy-icon">⌂</span><p><strong>Senin çalışma alanın.</strong> Ders ve çalışma kayıtların yalnızca bu tarayıcıda saklanır; hesap veya sunucu bağlantısı kullanılmaz.</p>
+          <button type="button" class="text-button export-button" id="exportBtn">Verilerimi dışa aktar</button>
+        </section>
+        <footer class="page-footer"><span>© <span id="yearNow"></span> TDA Study</span><span>Her gün biraz daha ileri.</span><button id="resetBtn" type="button">Örnek plana dön</button></footer>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobil gezinme">
+    <a class="active" href="#dashboard"><span>◫</span><small>Bugün</small></a>
+    <a href="#reviews"><span>↻</span><small>Tekrar</small></a>
+    <a href="#courses"><span>▤</span><small>Dersler</small></a>
+    <a href="#exams"><span>◷</span><small>Sınavlar</small></a>
+  </nav>
+
+  <dialog class="form-dialog" id="topicDialog" aria-labelledby="topicDialogTitle">
+    <form id="topicForm" class="dialog-card">
+      <div class="dialog-heading"><div><div class="panel-kicker">KONU TAKİBİ</div><h2 id="topicDialogTitle">Yeni konu ekle</h2></div><button class="dialog-close" type="button" data-close="topicDialog" aria-label="Kapat">×</button></div>
+      <p class="dialog-copy">Bir konu seç; tekrar gününü birlikte planlayalım.</p>
+      <label>Ders adı<input name="subject" list="subjectOptions" maxlength="36" placeholder="Örn. Matematik" autocomplete="off" required><datalist id="subjectOptions"></datalist></label>
+      <label>Konu başlığı<input name="topic" maxlength="70" placeholder="Örn. Fonksiyonlar" required></label>
+      <div class="form-row"><label>Çalışma süresi (dk)<input name="minutes" type="number" min="5" max="180" value="25" required></label><label>İlk tekrar tarihi<input name="dueDate" type="date" required></label></div>
+      <div class="dialog-actions"><button class="button button-quiet" type="button" data-close="topicDialog">Vazgeç</button><button class="button button-primary" type="submit">Konuyu kaydet</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="form-dialog" id="examDialog" aria-labelledby="examDialogTitle">
+    <form id="examForm" class="dialog-card">
+      <div class="dialog-heading"><div><div class="panel-kicker">SINAV TAKVİMİ</div><h2 id="examDialogTitle">Sınav ekle</h2></div><button class="dialog-close" type="button" data-close="examDialog" aria-label="Kapat">×</button></div>
+      <p class="dialog-copy">Sınav tarihini ekle, kalan gün sayısı otomatik hesaplansın.</p>
+      <label>Sınav adı<input name="title" maxlength="60" placeholder="Örn. Matematik yazılısı" required></label>
+      <label>Ders adı<input name="subject" list="subjectOptions" maxlength="36" placeholder="Örn. Matematik" autocomplete="off" required></label>
+      <label>Sınav tarihi<input name="date" type="date" required></label>
+      <div class="dialog-actions"><button class="button button-quiet" type="button" data-close="examDialog">Vazgeç</button><button class="button button-primary" type="submit">Sınavı ekle</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+  </html>
